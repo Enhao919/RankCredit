@@ -1,0 +1,44 @@
+{
+  "config_file": "held.yaml",
+  "seed": 1234,
+  "global_identity_batch": [
+    196,
+    4
+  ],
+  "split": {
+    "manifest_sha256": "9fa8d256bc435d0e92e4435a8c4e8e3f914562f2ef1b43b22e3af1b6f6195d19",
+    "fit_image_order_sha256": "26682cdb14920a86523c047aad64ef0a8e1b00c08a40975c2a5563056e3506e1",
+    "fit_training_images": 11519,
+    "identities": {
+      "fit": 510,
+      "development": 96,
+      "confirmation": 96
+    },
+    "retrieval": {
+      "fit": [
+        2865,
+        8654
+      ],
+      "development": [
+        192,
+        1089
+      ],
+      "confirmation": [
+        514,
+        1475
+      ]
+    }
+  },
+  "prior": {
+    "camera_upper_probability": [
+      0.10784313725490197,
+      0.09411764705882353,
+      0.0784313725490196,
+      0.06722689075630252,
+      0.29411764705882354,
+      0.19411764705882353,
+      0.09411764705882353,
+      0.06722689075630252
+    ]
+  }
+}

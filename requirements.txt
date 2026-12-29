@@ -1,0 +1,9 @@
+# Install PyTorch 2.7.1 and torchvision 0.22.1 first using the index in README.md.
+numpy==1.26.4
+scipy==1.15.3
+Pillow==11.3.0
+PyYAML==6.0.3
+yacs==0.1.8
+timm==0.9.16
+opencv-python-headless==4.10.0.84
+tqdm==4.70.1

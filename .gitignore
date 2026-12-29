@@ -1,0 +1,39 @@
+# Dataset files and local split manifests
+/data/
+/datasets_local/
+*.list
+roster.json
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+
+# Model and evaluation artifacts
+/weights/
+/checkpoints/
+/runs/
+/outputs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.pkl
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# Local Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.env

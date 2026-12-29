@@ -1,0 +1,6 @@
+{
+  "method": "Q41",
+  "module": "q_patch_density",
+  "evidence": ["parts"],
+  "dependencies": ["q_strip_path", "q_evidence", "q_guard", "qup_innovations", "vote_norm"]
+}
