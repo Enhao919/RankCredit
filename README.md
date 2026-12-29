@@ -1,6 +1,24 @@
-# RankCredit for Occluded Person Re-Identification
+# RankCredit
 
-RankCredit uses a PersonViT-B/16 appearance encoder and learns how to weight gallery references during reranking. It combines neighborhood refinement with temporal evidence on Occluded-Duke and Market-1501, and with local stripe features on partial-to-whole benchmarks.
+Implementation of *Context-Conditioned Credit Assignment for Occluded Person Re-Identification*.
+
+## Framework
+
+RankCredit reranks PersonViT-B/16 retrieval results in three steps. Additive Score Decomposition (ASD) separates the base similarity from support contributed by gallery neighbors. Ranking Context Refinement (RCR) uses camera and timing metadata when available, and local stripe features for partial-to-whole matching. Marginal Credit Learning (MCL) learns a separate weight for each reference-to-candidate edge using the change in ranking utility when that edge is removed.
+
+![RankCredit framework showing the PersonViT backbone, ASD, RCR, MCL, and the two training stages](docs/figures/framework.png)
+
+## Main results
+
+Rank-1 and mAP are reported as percentages on the official query and gallery splits. Occluded-REID uses the encoder and voting head trained on Market-1501, with no target-set refitting.
+
+| Dataset | PersonViT-B/16 Rank-1 | PersonViT-B/16 mAP | RankCredit Rank-1 | RankCredit mAP |
+| --- | ---: | ---: | ---: | ---: |
+| Occluded-Duke | 79.91 | 72.63 | **92.08** | **84.82** |
+| Occluded-REID | 94.30 | 92.73 | **94.70** | **94.58** |
+| Partial-DukeMTMC-reID | 94.08 | 87.08 | **94.27** | **90.81** |
+| Market-1501 | 97.06 | 94.11 | **97.71** | **95.12** |
+| MSMT17 | 90.76 | 79.74 | **93.12** | **83.06** |
 
 ## Environment
 
@@ -27,7 +45,7 @@ For training, download the 256 × 128 PersonViT-B/16 LUPerson initialization to 
 
 ## Train and evaluate
 
-Run the Occluded-Duke experiment from public initialization. This runs 120 epochs, extracts features, fits the B5.2 voting head on training examples and evaluates the official query and gallery split.
+Run the Occluded-Duke experiment from public initialization. This fine-tunes the encoder for 120 epochs, extracts features, fits the MCL voting head on the training set and evaluates the official query and gallery splits.
 
 ```bash
 python reproduce.py --dataset occluded_duke --data-root data \
@@ -67,17 +85,15 @@ CUDA_VISIBLE_DEVICES=0 python evaluate.py --dataset occluded_duke \
 
 If an encoder is available and the fitting stage still needs to run, use `python p4.py run` with the dataset, data root, encoder checkpoint and work directory. Adjust `--extract-batch` and `--query-batch` for evaluation memory, and keep settings fixed across methods in a comparison.
 
-For Occluded-REID, Partial-REID and Partial-iLIDS, first train on Market-1501 and generate its vote weights. Then evaluate the transfer split using those artifacts. Set `--dataset` to `occ_reid`, `partial_reid` or `partial_ilids`.
+For the Occluded-REID transfer experiment, first run `reproduce.py` with `--dataset market --out runs/market`. Then evaluate the transfer split with the resulting encoder and fitted head.
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python evaluate.py --dataset partial_reid --data-root data \
+CUDA_VISIBLE_DEVICES=0 python evaluate.py --dataset occ_reid --data-root data \
   --checkpoint runs/market/encoder/checkpoints/epoch120.pt \
-  --fit-dir runs/market/p4 --out runs/partial_reid
+  --fit-dir runs/market/p4 --out runs/occ_reid
 ```
 
-## Ablation and robustness experiments
-
-See [experiment commands](formal_experiments/README.md) for the Occluded-Duke ablation table, multiple training seeds, retrieval controls, sensitivity analysis, and occlusion robustness tests. Retraining with the default Occluded-Duke filename order can change the sampled batches. Use the original ordered roster when comparing against a specific run from the original ordering.
+Retraining with the default Occluded-Duke filename order can change the sampled batches. See [Dataset preparation](docs/datasets.md) for the optional step to match the original image order.
 
 ## Acknowledgements
 

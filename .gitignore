@@ -6,6 +6,7 @@ roster.json
 *.jpg
 *.jpeg
 *.png
+!/docs/figures/framework.png
 *.tif
 *.tiff
 
